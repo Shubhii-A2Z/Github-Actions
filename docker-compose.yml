@@ -1,0 +1,18 @@
+name: myProject
+
+services:
+  postGres_container:
+    image: postgres:16 # pulling this image from dockerhub
+    container_name: postgres
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_USER: postgres
+      POSTGRES_DB: postgres
+    ports: # port-mapping
+      - "5431:5432"
+
+  redis_container:
+    image: redis:7-alpine
+    container_name: redis
+    ports:
+      - "6379:6379"
