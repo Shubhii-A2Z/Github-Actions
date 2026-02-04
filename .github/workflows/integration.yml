@@ -1,0 +1,29 @@
+
+name: Deploy # Name of the workflow
+
+on: # Trigger condition
+  push:
+    branches: [ "master" ]
+
+jobs: 
+  Deploy: # Defines a job named Deploy
+
+    runs-on: ubuntu-latest
+
+    steps:
+
+      # Checkout repository (Clones your repository into the runner)
+    - name: Cloning the GitHub repository into the GitHub Actions runner
+      uses: actions/checkout@v4
+
+      # Logs into Docker Hub securely
+    - name: Docker Login
+      run: echo "${{secrets.DOCKERHUB_PASS}}" | docker login -u ${{secrets.DOCKERHUB_USER}} --password-stdin
+
+      # Builds a Docker image from the Dockerfile
+    - name: Building docker image
+      run: docker build -t shubhiidev/node-github-actions:v1 .
+
+      # Uploads the image to Docker Hub
+    - name: Pushing docker image into docker-hub
+      run: docker push shubhiidev/node-github-actions:v1
